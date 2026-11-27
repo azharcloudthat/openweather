@@ -4,8 +4,10 @@ A Flask-based weather dashboard that fetches current weather data by city using 
 
 ## Features
 - Search current weather by city
-- Weather condition icon and description
-- Temperature, humidity, and wind speed display
+- Current conditions: temperature, feels-like, humidity, precipitation, clouds, wind, and pressure
+- Daily outlook with high/low temperatures, rain chance, UV index, sunrise, and sunset
+- 24-hour temperature and precipitation-probability forecast
+- Air quality index and PM2.5/PM10 readings
 - Dynamic UI theme based on weather conditions
 
 ## Project Structure
@@ -45,5 +47,5 @@ curl "http://127.0.0.1:5000/api/weather?city=London&unit=celsius"
 ```
 
 ## Notes
-- Uses Open-Meteo Geocoding API and Forecast API.
+- Uses Open-Meteo Geocoding, Forecast, and Air Quality APIs.
 - Weather responses are cached briefly in memory to reduce repeated upstream calls.
