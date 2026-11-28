@@ -3,6 +3,7 @@
 A Flask weather dashboard by Azhar. Search for a city to view current conditions, a daily outlook, the next 24 hours, and air-quality readings. Weather and geocoding data are provided by [Open-Meteo](https://open-meteo.com/).
 Demo CI workflow
 Failre workflow added
+wORKFLOW COORECTED
 
 ## Features
 
