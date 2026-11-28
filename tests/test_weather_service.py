@@ -63,12 +63,38 @@ class WeatherServiceTests(unittest.TestCase):
         self.assertEqual(result["country"], "United Kingdom")
         self.assertEqual(result["apparent_temperature"], 10.0)
         self.assertEqual(result["wind_direction"], 225)
-        self.assertEqual(result["hourly_forecast"][0]["time"], "2026-11-27T10:00")
+        self.assertEqual(result["hourly_forecast"][0]["time"], "2026-11-27T11:00")
         self.assertEqual(result["today"]["temperature_max"], 14.0)
         params = get.call_args.kwargs["params"]
         self.assertIn("wind_gusts_10m", params["current"])
         self.assertIn("precipitation_probability", params["hourly"])
         self.assertIn("uv_index_max", params["daily"])
+
+    @patch("services.weather_service.geocode_city")
+    @patch("services.weather_service.requests.get")
+    def test_get_weather_omits_hourly_entries_before_current_time(self, get, geocode_city):
+        geocode_city.return_value = {
+            "latitude": 51.5,
+            "longitude": -0.1,
+            "name": "London",
+            "country": "United Kingdom",
+        }
+        response = Mock()
+        response.json.return_value = {
+            "current": {"time": "2026-11-27T12:15"},
+            "hourly": {
+                "time": ["2026-11-27T10:00", "2026-11-27T11:00", "2026-11-27T12:00"],
+                "temperature_2m": [12.0, 13.0, 14.0],
+                "precipitation_probability": [10, 20, 30],
+                "weather_code": [2, 3, 3],
+            },
+        }
+        response.raise_for_status.return_value = None
+        get.return_value = response
+
+        result = weather_service.get_weather("London")
+
+        self.assertEqual(result["hourly_forecast"], [])
 
     @patch("services.weather_service.requests.get")
     def test_get_air_quality_returns_aqi_and_particle_values(self, get):
