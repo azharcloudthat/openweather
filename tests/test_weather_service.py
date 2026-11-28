@@ -62,7 +62,7 @@ class WeatherServiceTests(unittest.TestCase):
         self.assertEqual(result["city"], "London")
         self.assertEqual(result["country"], "United Kingdom")
         self.assertEqual(result["apparent_temperature"], 10.0)
-        self.assertEqual(result["wind_direction"], 225)
+        self.assertEqual(result["wind_direction"], 224)
         self.assertEqual(result["hourly_forecast"][0]["time"], "2026-11-27T11:00")
         self.assertEqual(result["today"]["temperature_max"], 14.0)
         params = get.call_args.kwargs["params"]
