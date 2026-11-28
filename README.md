@@ -4,6 +4,7 @@ A Flask weather dashboard by Azhar. Search for a city to view current conditions
 Demo CI workflow
 Failre workflow added
 wORKFLOW COORECTED
+merged2
 
 ## Features
 
