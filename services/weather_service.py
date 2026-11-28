@@ -58,10 +58,14 @@ def get_weather(city, unit="celsius"):
     weather_info = describe(current.get("weather_code"))
     hourly = data.get("hourly", {})
     hourly_times = hourly.get("time", [])
-    current_hour = str(current.get("time", ""))[:13]
+    current_time = str(current.get("time", ""))
     hourly_start = next(
-        (index for index, timestamp in enumerate(hourly_times) if timestamp[:13] >= current_hour),
-        0,
+        (
+            index
+            for index, timestamp in enumerate(hourly_times)
+            if current_time and timestamp >= current_time
+        ),
+        len(hourly_times),
     )
     hourly_forecast = []
     for index in range(hourly_start, min(hourly_start + 24, len(hourly_times))):
