@@ -33,6 +33,50 @@ A Flask weather dashboard by Azhar. Search for a city to view current conditions
 
 3. Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) in your browser.
 
+## Deploy to Azure App Service
+
+These steps deploy the Flask app to **Azure App Service on Linux** using the Azure CLI. You need an Azure subscription and the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) installed. App Service resources may incur charges.
+
+1. Sign in and create a resource group, Linux App Service plan, and web app. Replace `<app-name>` with a globally unique name, and change the region if needed:
+
+   ```bash
+   az login
+   az group create --name openweather-rg --location eastus
+   az appservice plan create --name openweather-plan --resource-group openweather-rg --sku B1 --is-linux
+   az webapp create --name <app-name> --resource-group openweather-rg --plan openweather-plan --runtime "PYTHON:3.14"
+   ```
+
+   Check currently supported Python runtimes with `az webapp list-runtimes --os-type linux --runtime python --output table` and select one that suits your app.
+
+2. Enable build automation so App Service installs dependencies from `requirements.txt`:
+
+   ```bash
+   az webapp config appsettings set --name <app-name> --resource-group openweather-rg --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true
+   ```
+
+3. From the project root, create a ZIP containing the application files. In PowerShell:
+
+   ```powershell
+   Compress-Archive -Path app.py, requirements.txt, routes, services, static, templates -DestinationPath deploy.zip -Force
+   ```
+
+   The ZIP must contain these files and folders at its root, not inside an extra parent directory.
+
+4. Deploy the ZIP:
+
+   ```bash
+   az webapp deploy --name <app-name> --resource-group openweather-rg --src-path deploy.zip --type zip
+   ```
+
+5. Open `https://<app-name>.azurewebsites.net` and check that the dashboard loads. The `app.py` file and `app` WSGI object are in the expected locations, so no custom startup command is needed. If the app does not start, stream its container logs:
+
+   ```bash
+   az webapp log config --name <app-name> --resource-group openweather-rg --docker-container-logging filesystem
+   az webapp log tail --name <app-name> --resource-group openweather-rg
+   ```
+
+When you no longer need the deployment, delete its Azure resources in the portal or run `az group delete --name openweather-rg --yes` **only if the resource group contains no other resources you want to keep**. See the [Azure App Service Python quickstart](https://learn.microsoft.com/azure/app-service/quickstart-python) for other deployment options.
+
 ## API
 
 ### `GET /api/weather`
