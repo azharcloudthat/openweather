@@ -13,6 +13,14 @@ def create_app():
     def index():
         return render_template("index.html")
 
+    @app.route("/health")
+    def health():
+        return {"status": "ok"}
+
+    @app.route("/version")
+    def version():
+        return {"version": "1.0.0"}
+
     return app
 
 

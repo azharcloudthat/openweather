@@ -1,3 +1,8 @@
+---
+name: plan-weatherdashboardopenmeteo
+description: plan-weatherDashboardOpenMeteo
+disable-model-invocation: true
+---
 # Plan: Weather Dashboard with Open-Meteo
 
 Building an HTML/CSS/JS frontend + Flask backend weather dashboard using Open-Meteo (free, no API key required).

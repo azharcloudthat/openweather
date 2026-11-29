@@ -82,6 +82,14 @@ When you no longer need the deployment, delete its Azure resources in the portal
 
 ## API
 
+### `GET /health`
+
+Returns `{"status":"ok"}` when the application is running. This liveness check does not verify upstream services.
+
+### `GET /version`
+
+Returns `{"version":"1.0.0"}`.
+
 ### `GET /api/weather`
 
 Looks up a city and returns current conditions, today’s outlook, and up to 24 hourly forecast entries.
